@@ -21,7 +21,7 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 
 ## Quant Research
 
-Quick-analysis and medium-research skills built from textbook methods (fat tails, regimes, selection bias, value of information). Details in [quant-research/README.md](quant-research/README.md).
+Quick-analysis and medium-research skills built on published methods (fat tails, regimes, selection bias, value of information). Details in [quant-research/README.md](quant-research/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
