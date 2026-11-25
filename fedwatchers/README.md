@@ -1,4 +1,4 @@
-# Fedwatcher Skills
+# Fedwatchers Skills
 
 Skills that cover the full FOMC cycle: what is priced, what is being said, what the data is doing, and how the market reacted. Verdicts use HAWKISH SURPRISE / IN LINE / DOVISH SURPRISE / MIXED with a confidence score, and every data stamp includes the time, because Fed pricing moves intraday. The house format is bundled inside each package as `references/output-format.md`.
 
