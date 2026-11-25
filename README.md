@@ -6,18 +6,47 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 
 | Skill                                                | Purpose                                                                                                  |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [Question Mode](question-mode.skill)                 | Explains topics clearly and answers questions using a structured, educational approach.                  |
-| [Discussion Mode](discussion-mode.skill)             | Explores ideas conversationally, challenges assumptions, and considers opposing perspectives.            |
-| [LLM Council](llm-council.skill)                     | Uses multiple AI-advisor perspectives to evaluate difficult questions and produce a balanced conclusion. |
-| [One-Paragraph Summary](summary-one-paragraph.skill) | Condenses material into one clear and concise paragraph.                                                 |
-| [Mind Map Summary](summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
-| [MBB Summary Widget](summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
+| [Question Mode](general-purpose/question-mode.skill)                 | Explains topics clearly and answers questions using a structured, educational approach.                  |
+| [Discussion Mode](general-purpose/discussion-mode.skill)             | Explores ideas conversationally, challenges assumptions, and considers opposing perspectives.            |
+| [LLM Council](general-purpose/llm-council.skill)                     | Uses multiple AI-advisor perspectives to evaluate difficult questions and produce a balanced conclusion. |
+| [Tree Diagram Summary](general-purpose/summary-tree-diagram.skill) | Summarises material as a tree diagram of main ideas and sub-points. |
+| [Mind Map Summary](general-purpose/summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
+| [MBB Summary Widget](general-purpose/summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
 
 ## Finance and Market Research
 
 | Skill                                              | Purpose                                                                                                                 |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | [Data Research Report](data-research-report.skill) | Produces data-heavy market, sector, company, or thematic research with evidence, charts, risks, and a clear conclusion. |
+
+## Quant Research
+
+Quick-analysis and medium-research skills built from textbook methods (fat tails, regimes, selection bias, value of information). Details in [quant-research/README.md](quant-research/README.md).
+
+| Skill | Purpose |
+| --- | --- |
+| [Selection Haircut](quant-research/selection-haircut.skill) | How much of a "best of N" result survives selection (optimiser's curse, Deflated Sharpe). |
+| [Small-Sample Truth](quant-research/small-sample-truth.skill) | Honest intervals for base rates and "X of the last Y times" claims. |
+| [VPI Check](quant-research/vpi-check.skill) | Whether data or analysis is worth getting, judged by whether it can change the decision. |
+| [Tail Audit](quant-research/tail-audit.skill) | Gaussian vs multivariate-t fits: does the conclusion flip under fat tails? |
+| [Regime Read](quant-research/regime-read.skill) | Current regime from filtered HMM probabilities, with the look-ahead gap shown. |
+| [Correlation Drivers](quant-research/correlation-drivers.skill) | Why correlations changed: DCC-GARCH plus driver regressions in differences. |
+| [Method to Study](quant-research/method-to-study.skill) | Turns an idea into a pre-registered study and a Claude Code build prompt. |
+| [Agent Spec](quant-research/agent-spec.skill) | Designs or reviews Discord AI agents: what they optimise and how they fail. |
+
+## Fedwatchers
+
+Skills covering the FOMC cycle from pricing to post-meeting reaction. Details in [fedwatchers/README.md](fedwatchers/README.md).
+
+| Skill | Purpose |
+| --- | --- |
+| [Fed Priced](fedwatchers/fed-priced.skill) | Implied policy path and meeting probabilities versus the dot plot. |
+| [Statement Delta](fedwatchers/statement-delta.skill) | FOMC statement redline scored hawkish or dovish against pricing. |
+| [Fedspeak Score](fedwatchers/fedspeak-score.skill) | Role-weighted hawk-dove score for Fed speeches, focused on shifts. |
+| [FOMC Reaction](fedwatchers/fomc-reaction.skill) | Policy surprise and the 10y split into path vs term premium. |
+| [Reaction Function](fedwatchers/reaction-function.skill) | Taylor-rule band vs actual and priced rates; is the Fed behind the curve? |
+| [Data Surprise Map](fedwatchers/data-surprise-map.skill) | Which macro releases move the 2y now, per unit of surprise. |
+| [FOMC Preview](fedwatchers/fomc-preview.skill) | Full pre-meeting brief with scenarios and scoreable conditional reads. |
 
 ## Installation
 
@@ -32,10 +61,14 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 * “Use Question Mode to explain futures hedging and basis risk.”
 * “Use Discussion Mode to examine whether AI infrastructure spending is sustainable.”
 * “Use LLM Council to evaluate my investment thesis from several perspectives.”
-* “Summarise this report using the one-paragraph summary skill.”
+* “Summarise this report as a tree diagram.”
 * “Turn these lecture notes into a mind-map summary.”
 * “Create an executive summary using the MBB summary skill.”
 * “Prepare a data-heavy research report on semiconductor bottlenecks.”
+* “Selection haircut: my best of 40 backtests has a Sharpe of 1.8 over 6 years.”
+* “Run a tail audit on these sector ETF betas.”
+* “What's priced for the next FOMC versus the dots?”
+* “Build an FOMC preview for the December meeting.”
 
 ## About This Repository
 
