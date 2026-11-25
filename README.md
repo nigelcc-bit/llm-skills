@@ -23,30 +23,30 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 
 Quick-analysis and medium-research skills built from textbook methods (fat tails, regimes, selection bias, value of information). Details in [quant-research/README.md](quant-research/README.md).
 
-| Skill | Purpose |
-| --- | --- |
-| [Selection Haircut](quant-research/selection-haircut.skill) | How much of a "best of N" result survives selection (optimiser's curse, Deflated Sharpe). |
-| [Small-Sample Truth](quant-research/small-sample-truth.skill) | Honest intervals for base rates and "X of the last Y times" claims. |
-| [VPI Check](quant-research/vpi-check.skill) | Whether data or analysis is worth getting, judged by whether it can change the decision. |
-| [Tail Audit](quant-research/tail-audit.skill) | Gaussian vs multivariate-t fits: does the conclusion flip under fat tails? |
-| [Regime Read](quant-research/regime-read.skill) | Current regime from filtered HMM probabilities, with the look-ahead gap shown. |
-| [Correlation Drivers](quant-research/correlation-drivers.skill) | Why correlations changed: DCC-GARCH plus driver regressions in differences. |
-| [Method to Study](quant-research/method-to-study.skill) | Turns an idea into a pre-registered study and a Claude Code build prompt. |
-| [Agent Spec](quant-research/agent-spec.skill) | Designs or reviews Discord AI agents: what they optimise and how they fail. |
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Selection Haircut](quant-research/selection-haircut.skill) | How much of a "best of N" result survives selection (optimiser's curse, Deflated Sharpe). | Chat |
+| [Small-Sample Truth](quant-research/small-sample-truth.skill) | Honest intervals for base rates and "X of the last Y times" claims. | Chat |
+| [VPI Check](quant-research/vpi-check.skill) | Whether data or analysis is worth getting, judged by whether it can change the decision. | Chat |
+| [Tail Audit](quant-research/tail-audit.skill) | Gaussian vs multivariate-t fits: does the conclusion flip under fat tails? | Chat + Claude Code |
+| [Regime Read](quant-research/regime-read.skill) | Current regime from filtered HMM probabilities, with the look-ahead gap shown. | Chat + Claude Code |
+| [Correlation Drivers](quant-research/correlation-drivers.skill) | Why correlations changed: DCC-GARCH plus driver regressions in differences. | Chat + Claude Code |
+| [Method to Study](quant-research/method-to-study.skill) | Turns an idea into a pre-registered study and a Claude Code build prompt. | Chat (makes Claude Code prompt) |
+| [Agent Spec](quant-research/agent-spec.skill) | Designs or reviews Discord AI agents: what they optimise and how they fail. | Chat (makes Claude Code prompt) |
 
 ## Fedwatchers
 
 Skills covering the FOMC cycle from pricing to post-meeting reaction. Details in [fedwatchers/README.md](fedwatchers/README.md).
 
-| Skill | Purpose |
-| --- | --- |
-| [Fed Priced](fedwatchers/fed-priced.skill) | Implied policy path and meeting probabilities versus the dot plot. |
-| [Statement Delta](fedwatchers/statement-delta.skill) | FOMC statement redline scored hawkish or dovish against pricing. |
-| [Fedspeak Score](fedwatchers/fedspeak-score.skill) | Role-weighted hawk-dove score for Fed speeches, focused on shifts. |
-| [FOMC Reaction](fedwatchers/fomc-reaction.skill) | Policy surprise and the 10y split into path vs term premium. |
-| [Reaction Function](fedwatchers/reaction-function.skill) | Taylor-rule band vs actual and priced rates; is the Fed behind the curve? |
-| [Data Surprise Map](fedwatchers/data-surprise-map.skill) | Which macro releases move the 2y now, per unit of surprise. |
-| [FOMC Preview](fedwatchers/fomc-preview.skill) | Full pre-meeting brief with scenarios and scoreable conditional reads. |
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Fed Priced](fedwatchers/fed-priced.skill) | Implied policy path and meeting probabilities versus the dot plot. | Chat |
+| [Statement Delta](fedwatchers/statement-delta.skill) | FOMC statement redline scored hawkish or dovish against pricing. | Chat |
+| [Fedspeak Score](fedwatchers/fedspeak-score.skill) | Role-weighted hawk-dove score for Fed speeches, focused on shifts. | Chat / Discord bot |
+| [FOMC Reaction](fedwatchers/fomc-reaction.skill) | Policy surprise and the 10y split into path vs term premium. | Chat + Claude Code |
+| [Reaction Function](fedwatchers/reaction-function.skill) | Taylor-rule band vs actual and priced rates; is the Fed behind the curve? | Chat + Claude Code |
+| [Data Surprise Map](fedwatchers/data-surprise-map.skill) | Which macro releases move the 2y now, per unit of surprise. | Chat + Claude Code |
+| [FOMC Preview](fedwatchers/fomc-preview.skill) | Full pre-meeting brief with scenarios and scoreable conditional reads. | Chat (doc artifact) |
 
 ## Installation
 
