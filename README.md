@@ -21,7 +21,7 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 
 ## Quant Research
 
-Quick-analysis and medium-research skills built on published methods (fat tails, regimes, selection bias, value of information). Details in [quant-research/README.md](quant-research/README.md).
+Quick-analysis and medium-research skills built on published methods (fat tails, regimes, selection bias, value of information). Details and how-to-use instructions in [quant-research/README.md](quant-research/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Quick-analysis and medium-research skills built on published methods (fat tails,
 
 ## Fedwatchers
 
-Skills covering the FOMC cycle from pricing to post-meeting reaction. Details in [fedwatchers/README.md](fedwatchers/README.md).
+Skills covering the FOMC cycle from pricing to post-meeting reaction. Details and how-to-use instructions in [fedwatchers/README.md](fedwatchers/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |

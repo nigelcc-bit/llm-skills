@@ -25,6 +25,51 @@ Skills for quick analysis and medium-difficulty market research, built on method
 | [Method to Study](method-to-study.skill) | Turns a method or idea into a pre-registered study and a Claude Code prompt for the useless-data repo. | Chat (outputs Claude Code prompt) |
 | [Agent Spec](agent-spec.skill) | Designs or reviews Discord agents (Project Laplace) with PEAS, decision structure, evaluation and failure modes. | Chat (spec + Claude Code build prompt) |
 
+## How to use each skill
+
+Each entry lists what to give the skill, where the data comes from, and an example request. Skills that run code will ask for anything missing in one message.
+
+### Selection Haircut (Chat)
+- **Give it:** the best result (Sharpe, return or hit rate), how many versions you tried in total (strategies, parameter sets, tickers, lookbacks), and how long the test period was.
+- **Data:** your own backtest output. No market data needed.
+- **Be honest about N:** count every variant tried, including ones dropped early.
+- **Example:** "Selection haircut: best of about 40 backtests, Sharpe 1.8, 6 years of daily data."
+
+### Small-Sample Truth (Chat)
+- **Give it:** the claim as "X out of Y" with the exact event definition, plus a base rate to compare against if you have one.
+- **Data:** your own event count, or a claim you saw online.
+- **Example:** "The S&P rose in 9 of the last 10 midterm years. How much should I trust that versus the base rate for all years?"
+
+### VPI Check (Chat)
+- **Give it:** the decision (e.g. long / flat / short), the outcomes that matter and rough odds, rough payoffs, how accurate the new data or signal is, and what it costs (money or hours).
+- **Data:** your own estimates. Rough numbers are fine.
+- **Example:** "Is it worth adding South Korean exports to my selloff model? It would flip my call maybe 1 in 5 times and takes about 10 hours to build."
+
+### Tail Audit (Chat + Claude Code)
+- **Give it:** 5-10 tickers (or ETFs), the benchmark (e.g. SPY), the window and frequency (monthly is the default), and the claim being tested (e.g. "alpha is zero", "beta above 1").
+- **Data:** prices from a market-data connector or download; risk-free rate from FRED (3-month T-bill, DTB3).
+- **Example:** "Tail audit on monthly betas of NVDA, MSFT, GOOGL, AMZN, META, AAPL vs SPY, 2015 to now."
+
+### Regime Read (Chat + Claude Code)
+- **Give it:** one index or asset (e.g. SPY, QQQ, BTC), the window (10+ years preferred), and the question ("what regime now?", "when did it change?"). For a hedge ratio, give the pair.
+- **Data:** daily prices from a market-data connector; optional VIX or MOVE.
+- **Example:** "Regime read on QQQ since 2010. Is the November selloff a regime change or a flush?"
+
+### Correlation Drivers (Chat + Claude Code)
+- **Give it:** 2-5 assets (e.g. SPY and 10-year Treasuries), the window, and 3-6 candidate drivers you suspect.
+- **Data:** asset prices from a market-data connector; macro drivers from FRED (e.g. breakevens T10YIE, real yields DFII10, VIX, policy uncertainty).
+- **Example:** "Why did the stock-bond correlation turn positive? Test inflation surprises, real yields and the equity risk premium, daily since 2000."
+
+### Method to Study (Chat)
+- **Give it:** the idea or method in a sentence, what you want to learn, and any data you already have in mind.
+- **Data:** none yet. It writes the plan and the data checks, then the Claude Code prompt.
+- **Example:** "Turn 'HMM regimes predict next-month drawdowns' into a study."
+
+### Agent Spec (Chat)
+- **Give it:** what the bot should do, who uses it, which channels and data feeds it reads, and what counts as success. For a review, point it at the bot's repo or paste the code.
+- **Data:** the bot's repo (Laplace / weird-discord-bots) and any usage logs.
+- **Example:** "Spec a Discord bot that posts a Fedspeak score card whenever a Fed official speaks."
+
 ## Sources
 
 Books:
