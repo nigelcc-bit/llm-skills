@@ -13,11 +13,18 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 | [Mind Map Summary](general-purpose/summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
 | [MBB Summary Widget](general-purpose/summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
 
-## Finance and Market Research
+## Finance & Business
 
-| Skill                                              | Purpose                                                                                                                 |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [Data Research Report](data-research-report.skill) | Produces data-heavy market, sector, company, or thematic research with evidence, charts, risks, and a clear conclusion. |
+Executive lenses, investor views, and data-heavy research notes. Details and how-to-use instructions in [finance-business/README.md](finance-business/README.md).
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [CEO Lens](finance-business/ceo-lens.skill) | Analyse a company or decision from the CEO seat: constraints, incentives, capital allocation, and what management cannot say. | Chat |
+| [CIO Lens](finance-business/cio-lens.skill) | Convert a view into a position: mandate, risk budget, factor overlap, sizing, and pre-registered exits. | Chat |
+| [CFO Lens](finance-business/cfo-lens.skill) | Audit funding and earnings quality: cash conversion, cost of capital, covenants, accounting choices, and disclosure. | Chat |
+| [Retail Investor View](finance-business/retail-investor-view.skill) | Model retail as counterparty flow and audit small-book constraints, edge, and behavioural failure modes. | Chat |
+| [Institutional Investor View](finance-business/institutional-investor-view.skill) | Model institutions as constrained agents: forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
+| [Data Research Report](finance-business/data-research-report.skill) | Data-heavy market, sector, company, or thematic research with evidence, charts, risks, and a clear conclusion. | Chat (doc artifact) |
 
 ## Quant Research
 
@@ -64,6 +71,11 @@ Skills covering the FOMC cycle from pricing to post-meeting reaction. Details an
 * “Summarise this report as a tree diagram.”
 * “Turn these lecture notes into a mind-map summary.”
 * “Create an executive summary using the MBB summary skill.”
+* “Use CEO Lens on whether this company should keep buying back stock.”
+* “Use CIO Lens to size this idea against my current book.”
+* “Use CFO Lens to check whether these earnings are cash.”
+* “Use Retail Investor View to tell me if retail is the marginal buyer here.”
+* “Use Institutional Investor View to separate forced selling from a real change in view.”
 * “Prepare a data-heavy research report on semiconductor bottlenecks.”
 * “Selection haircut: my best of 40 backtests has a Sharpe of 1.8 over 6 years.”
 * “Run a tail audit on these sector ETF betas.”
