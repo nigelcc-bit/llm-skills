@@ -55,6 +55,21 @@ Skills covering the FOMC cycle from pricing to post-meeting reaction. Details an
 | [Data Surprise Map](fedwatchers/data-surprise-map.skill) | Which macro releases move the 2y now, per unit of surprise. | Chat + Claude Code |
 | [FOMC Preview](fedwatchers/fomc-preview.skill) | Full pre-meeting brief with scenarios and scoreable conditional reads. | Chat (doc artifact) |
 
+## Qualitative Frameworks
+
+Reasoning frameworks for markets and economics: game theory, feedback loops, expectations, incentives, cycles, policy limits, knock-on effects and scenarios. Details and how-to-use instructions in [qualitative-frameworks/README.md](qualitative-frameworks/README.md).
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Game Theory Lens](qualitative-frameworks/game-theory-lens.skill) | Players, payoffs and equilibrium: who blinks first and what changes the game. | Chat |
+| [Reflexivity Loop](qualitative-frameworks/reflexivity-loop.skill) | Feedback loops where prices change fundamentals, and what breaks them. | Chat |
+| [Beauty Contest](qualitative-frameworks/beauty-contest.skill) | Facts vs consensus vs priced vs positioning: is your view already in the price? | Chat |
+| [Incentive Map](qualitative-frameworks/incentive-map.skill) | What incentives predict each actor will do, versus what they say. | Chat |
+| [Cycle Stage](qualitative-frameworks/cycle-stage.skill) | Where a market or theme sits in its boom-bust cycle, with an evidence checklist. | Chat |
+| [Policy Constraints](qualitative-frameworks/policy-constraints.skill) | What governments and central banks can realistically do, and what is priced. | Chat |
+| [Ripple Map](qualitative-frameworks/ripple-map.skill) | Second and third-order effects of a shock: who pays, who benefits, what is unpriced. | Chat |
+| [Scenario Signposts](qualitative-frameworks/scenario-signposts.skill) | Scenarios with base-rate probabilities, signposts, checkpoints and scoring. | Chat (doc for a full watchlist) |
+
 ## Installation
 
 1. Select the skill you want from the tables above.
@@ -81,6 +96,10 @@ Skills covering the FOMC cycle from pricing to post-meeting reaction. Details an
 * “Run a tail audit on these sector ETF betas.”
 * “What's priced for the next FOMC versus the dots?”
 * “Build an FOMC preview for the December meeting.”
+* “Game theory lens on the hyperscaler AI capex race: who cuts first?”
+* “Is my view that rate cuts will be smaller than expected already priced? Use Beauty Contest.”
+* “Ripple map of a 25% tariff on semiconductor imports.”
+* “Scenarios for a US recession by end-2027, with signposts I can track.”
 
 ## About This Repository
 
