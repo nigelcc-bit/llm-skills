@@ -1,6 +1,6 @@
 # Finance & Business Skills
 
-Executive lenses, investor views, and data-heavy research notes for company, portfolio, and market questions. Default output for the lenses and views is in-chat; the data research report produces a document artifact.
+Executive lenses, investor views, US stock and indicator research tools, and data-heavy research notes for company, portfolio, and market questions. Default output for the lenses and views is in-chat; the data research report produces a document artifact.
 
 ## Executive lenses (chat)
 
@@ -22,6 +22,21 @@ Executive lenses, investor views, and data-heavy research notes for company, por
 | Skill | Purpose | Works in |
 | --- | --- | --- |
 | [Data Research Report](data-research-report.skill) | Data-heavy, chart-driven thematic or company research note with evidence, risks, and a falsifiable conclusion. | Chat (doc artifact) |
+
+## Market research: US stocks and indicators
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Move Attribution](move-attribution.skill) | Split a stock's move into market, sector, factor and stock-specific parts, and score the residual. | Chat |
+| [Cross-Asset Check](cross-asset-check.skill) | Do credit, rates, the dollar and commodities confirm the equity move? | Chat |
+| [Breadth Internals](breadth-internals.skill) | Breadth and concentration under the index, plus within vs between-sector dispersion. | Chat (full calculation in Claude Code) |
+| [Drawdown Anatomy](drawdown-anatomy.skill) | Profile a selloff, find historical analogues, and show what followed. | Chat + Claude Code |
+| [Indicator Lead Test](indicator-lead-test.skill) | Does an indicator really lead US stocks, with point-in-time data and out-of-sample tests? | Chat + Claude Code |
+| [Fragility Gauge](fragility-gauge.skill) | Absorption ratio and effective number of bets from S&P 500 correlations. | Chat + Claude Code |
+| [Filing Language Delta](filing-language-delta.skill) | What changed in a 10-K, 10-Q or earnings call, and whether it matters. | Chat (screens in Claude Code) |
+| [Growth Nowcast](growth-nowcast.skill) | Dynamic-factor US growth nowcast and which release moved it. | Claude Code |
+
+These skills use the house output format bundled as `references/output-format.md` (verdict, confidence, data stamp, kill conditions).
 
 ## How to use each skill
 
@@ -57,8 +72,66 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Data:** web-sourced current figures (filings, IR, official stats), then charts assembled into a polished research note. This is the multi-page path, not a quick inline answer.
 - **Example:** "Prepare a data-heavy research report on semiconductor packaging bottlenecks with a falsifiable conclusion."
 
+### Move Attribution (Chat)
+- **Give it:** the ticker and window (a day, a week, or an event such as earnings day); optionally the sector ETF and peers.
+- **Data:** daily prices for the stock, SPY and the sector ETF from a market-data connector; Fama-French factors from the Ken French data library.
+- **Example:** "Move attribution on NVDA for the last 5 days: how much was the stock itself versus semis and the market?"
+
+### Cross-Asset Check (Chat)
+- **Give it:** the equity move (index or sector), the window, and what the move is supposed to mean.
+- **Data:** FRED (BAMLH0A0HYM2, DGS2, DGS10, T10YIE, DTWEXBGS, VIXCLS) plus copper, gold, IWM and sector ETFs from a market-data connector.
+- **Example:** "Is this week's Nasdaq rally confirmed by credit, rates and copper?"
+
+### Breadth Internals (Chat)
+- **Give it:** the universe (default S&P 500), the window and the claim (e.g. "the rally is narrow").
+- **Data:** constituent prices for the full calculation; RSP vs SPY and published breadth figures for a quick read.
+- **Example:** "Breadth internals for the S&P 500 since the November low: broadening or still mega-cap led?"
+
+### Drawdown Anatomy (Chat + Claude Code)
+- **Give it:** the index or basket and the drawdown start (or "from the last high"); any extra features to include.
+- **Data:** long daily index history; FRED VIXCLS, high-yield spreads and DGS10.
+- **Example:** "Drawdown anatomy for the Nasdaq 100 selloff from its last high: flush or bear market, based on analogues?"
+
+### Indicator Lead Test (Chat + Claude Code)
+- **Give it:** the indicator, the target (e.g. S&P 500 forward 3-month return), sample start, and why it should lead.
+- **Data:** ALFRED vintages and release dates for the indicator; index prices from a market-data connector.
+- **Example:** "Does ISM new orders lead S&P 500 3-month returns once release lags and revisions are handled?"
+
+### Fragility Gauge (Chat + Claude Code)
+- **Give it:** the universe (default S&P 500), the rolling window, and the claim if any.
+- **Data:** daily constituent returns from a market-data connector (sector ETFs as a labelled proxy if not).
+- **Example:** "How fragile is the S&P 500 right now? Show the absorption ratio over time."
+
+### Filing Language Delta (Chat)
+- **Give it:** ticker(s), document type (10-K, 10-Q or earnings call), the two periods, and topics to track.
+- **Data:** SEC EDGAR full-text filings; earnings-call transcripts from a provider you can access.
+- **Example:** "What changed in MSFT's latest 10-K risk factors versus last year, especially on AI capex?"
+
+### Growth Nowcast (Claude Code)
+- **Give it:** the target (default real GDP, current quarter) and the indicator list or the default set.
+- **Data:** FRED/ALFRED series (PAYEMS, UNRATE, ICSA, INDPRO, RRSFS, PCEC96, HOUST, PERMIT, W875RX1, DGORDER, GDPC1) plus surveys you can access.
+- **Example:** "Build the US growth nowcast and tell me which release moved it most this month."
+
 ## Suggested pairing
 
 1. Single name: `ceo-lens` + `cfo-lens` for operations and funding, then `cio-lens` to size.
 2. Flow / crowding: `retail-investor-view` and `institutional-investor-view` together when the question is who sets the price.
 3. Full write-up: `/data-research-report` when the answer needs exhibits and a document rather than an in-chat verdict.
+4. Selloff read: `drawdown-anatomy` + `breadth-internals` + `cross-asset-check`, then `move-attribution` on the names you care about.
+5. New indicator: run `indicator-lead-test` before adding anything to a study or to `growth-nowcast`.
+
+## Sources (market research skills)
+
+- Benjamini, Y. and Hochberg, Y. (1995). Controlling the False Discovery Rate. *Journal of the Royal Statistical Society B*.
+- Blum, A., Hopcroft, J. and Kannan, R. *Foundations of Data Science*. Cambridge University Press, 2020.
+- Carhart, M. (1997). On Persistence in Mutual Fund Performance. *Journal of Finance*.
+- Cohen, L., Malloy, C. and Nguyen, Q. (2020). Lazy Prices. *Journal of Finance*.
+- Diebold, F. and Mariano, R. (1995). Comparing Predictive Accuracy. *Journal of Business and Economic Statistics*.
+- Fama, E. and French, K. (2015). A Five-Factor Asset Pricing Model. *Journal of Financial Economics*.
+- Giannone, D., Reichlin, L. and Small, D. (2008). Nowcasting: The Real-Time Informational Content of Macroeconomic Data. *Journal of Monetary Economics*.
+- Kritzman, M., Li, Y., Page, S. and Rigobon, R. (2011). Principal Components as a Measure of Systemic Risk. *Journal of Portfolio Management*.
+- Laloux, L., Cizeau, P., Bouchaud, J.-P. and Potters, M. (1999). Noise Dressing of Financial Correlation Matrices. *Physical Review Letters*.
+- Loughran, T. and McDonald, B. (2011). When Is a Liability Not a Liability? *Journal of Finance*.
+- Russell, S. and Norvig, P. *Artificial Intelligence: A Modern Approach*, 3rd ed. 2010.
+- Theil, H. *Economics and Information Theory*. 1967.
+- Welch, I. and Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. *Review of Financial Studies*.
