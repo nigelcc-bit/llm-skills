@@ -15,7 +15,7 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 
 ## Finance & Business
 
-Executive lenses, investor views, and data-heavy research notes. Details and how-to-use instructions in [finance-business/README.md](finance-business/README.md).
+Executive lenses, investor views, US stock and indicator research tools, and data-heavy research notes. Details and how-to-use instructions in [finance-business/README.md](finance-business/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
@@ -25,6 +25,14 @@ Executive lenses, investor views, and data-heavy research notes. Details and how
 | [Retail Investor View](finance-business/retail-investor-view.skill) | Model retail as counterparty flow and audit small-book constraints, edge, and behavioural failure modes. | Chat |
 | [Institutional Investor View](finance-business/institutional-investor-view.skill) | Model institutions as constrained agents: forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
 | [Data Research Report](finance-business/data-research-report.skill) | Data-heavy market, sector, company, or thematic research with evidence, charts, risks, and a clear conclusion. | Chat (doc artifact) |
+| [Move Attribution](finance-business/move-attribution.skill) | Market, sector, factor or stock-specific: what drove a stock's move. | Chat |
+| [Cross-Asset Check](finance-business/cross-asset-check.skill) | Do credit, rates, the dollar and commodities confirm the equity move? | Chat |
+| [Breadth Internals](finance-business/breadth-internals.skill) | Breadth and concentration under the index; rotation or market-wide. | Chat |
+| [Drawdown Anatomy](finance-business/drawdown-anatomy.skill) | Selloff profile, historical analogues, and what followed. | Chat + Claude Code |
+| [Indicator Lead Test](finance-business/indicator-lead-test.skill) | Does an indicator really lead US stocks, point-in-time and out of sample? | Chat + Claude Code |
+| [Fragility Gauge](finance-business/fragility-gauge.skill) | Absorption ratio and effective number of bets: how crowded is the market? | Chat + Claude Code |
+| [Filing Language Delta](finance-business/filing-language-delta.skill) | What changed in a 10-K, 10-Q or earnings call, and does it matter? | Chat |
+| [Growth Nowcast](finance-business/growth-nowcast.skill) | US growth nowcast from many indicators, and which release moved it. | Claude Code |
 
 ## Quant Research
 
@@ -96,6 +104,8 @@ Reasoning frameworks for markets and economics: game theory, feedback loops, exp
 * “Run a tail audit on these sector ETF betas.”
 * “What's priced for the next FOMC versus the dots?”
 * “Build an FOMC preview for the December meeting.”
+* “Move attribution on NVDA for the last 5 days.”
+* “Does ISM new orders lead S&P 500 3-month returns? Run the indicator lead test.”
 * “Game theory lens on the hyperscaler AI capex race: who cuts first?”
 * “Is my view that rate cuts will be smaller than expected already priced? Use Beauty Contest.”
 * “Ripple map of a 25% tariff on semiconductor imports.”
