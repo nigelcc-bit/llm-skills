@@ -24,7 +24,7 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | [CFO Lens](finance-business/cfo-lens.skill) | Audit funding and earnings quality: cash conversion, cost of capital, covenants, accounting choices, and disclosure. | Chat |
 | [Retail Investor View](finance-business/retail-investor-view.skill) | Model retail as counterparty flow and audit small-book constraints, edge, and behavioural failure modes. | Chat |
 | [Institutional Investor View](finance-business/institutional-investor-view.skill) | Model institutions as constrained agents: forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
-| [Data Research Report](finance-business/data-research-report.skill) | Data-heavy market, sector, company, or thematic research with evidence, charts, risks, and a clear conclusion. | Chat (doc artifact) |
+| [Data Research Report](finance-business/data-research-report.skill) | Data-heavy research note with falsifiable calls, plus a repo-ready markdown copy, chart pack and prediction log. | Chat (doc artifact) + files |
 | [Move Attribution](finance-business/move-attribution.skill) | Market, sector, factor or stock-specific: what drove a stock's move. | Chat |
 | [Cross-Asset Check](finance-business/cross-asset-check.skill) | Do credit, rates, the dollar and commodities confirm the equity move? | Chat |
 | [Breadth Internals](finance-business/breadth-internals.skill) | Breadth and concentration under the index; rotation or market-wide. | Chat |

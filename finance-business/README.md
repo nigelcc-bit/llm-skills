@@ -21,7 +21,7 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
-| [Data Research Report](data-research-report.skill) | Data-heavy, chart-driven thematic or company research note with evidence, risks, and a falsifiable conclusion. | Chat (doc artifact) |
+| [Data Research Report](data-research-report.skill) | Data-heavy, chart-driven research note (navy on white) with falsifiable calls, plus a markdown copy, chart pack and prediction log for a repo. | Chat (doc artifact) + files |
 
 ## Market research: US stocks and indicators
 
@@ -69,7 +69,8 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 
 ### Data Research Report (Chat → document)
 - **Give it:** the market, sector, company, or thematic question, the horizon, and any exhibits you already know you need.
-- **Data:** web-sourced current figures (filings, IR, official stats), then charts assembled into a polished research note. This is the multi-page path, not a quick inline answer.
+- **Data:** current figures from primary sources and connectors (filings, IR, official stats, FRED), saved with retrieval timestamps, then charts assembled into a research note. This is the multi-page path, not a quick inline answer.
+- **Outputs:** .docx and PDF, plus `REPORT.md`, a `charts/` folder (PNG, SVG and CSV per exhibit), `sources.md`, `predictions.csv` (one row per call, ready to score later) and `MANIFEST.md`. Keep reports in a private repo or drive, since they quote third-party research.
 - **Example:** "Prepare a data-heavy research report on semiconductor packaging bottlenecks with a falsifiable conclusion."
 
 ### Move Attribution (Chat)
