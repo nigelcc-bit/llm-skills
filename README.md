@@ -1,5 +1,7 @@
 # LLM Skills
 
+> **Part of Nigel's research stack.** Map of every repo: [ATLAS.md](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md). AI agents: read [AGENTS.md](AGENTS.md) first.
+
 A collection of reusable AI skills for structured thinking, questioning, discussion, summarisation, multi-perspective analysis, and data-driven financial research.
 
 ## General-Purpose Skills
