@@ -21,6 +21,7 @@ Part of Nigel's research stack. **Map of every repo and how they connect: [ATLAS
 | `quant-research/` | Statistical method skills (fat tails, small samples, selection, regimes) |
 | `fedwatchers/` | Fed-watcher set (priced path, Fedspeak, reaction function, FOMC preview and reaction) |
 | `qualitative-frameworks/` | Game theory, reflexivity, cycle stage and similar lenses |
+| `agent-quality/` | Checks on LLM and agent outputs (verdict flips, overthinking) |
 
 
 ## Rules for agents

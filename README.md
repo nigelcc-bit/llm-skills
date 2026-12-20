@@ -80,6 +80,15 @@ Reasoning frameworks for markets and economics: game theory, feedback loops, exp
 | [Ripple Map](qualitative-frameworks/ripple-map.skill) | Second and third-order effects of a shock: who pays, who benefits, what is unpriced. | Chat |
 | [Scenario Signposts](qualitative-frameworks/scenario-signposts.skill) | Scenarios with base-rate probabilities, signposts, checkpoints and scoring. | Chat (doc for a full watchlist) |
 
+## Agent Quality
+
+Checks on whether an LLM or agent output can be trusted: verdict flips in long reasoning, and whether more reasoning helps or hurts. Details and how-to-use instructions in [agent-quality/README.md](agent-quality/README.md).
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Flip Check](agent-quality/flip-check.skill) | Finds every verdict reversal in a long analysis and labels it new evidence, logical drift, misread input or calculation error. | Chat (makes Claude Code prompt for the exact protocol) |
+| [Overthink Study](agent-quality/overthink-study.skill) | Pre-registered test of whether more reasoning makes an LLM's market calls worse. | Chat (makes Claude Code prompt) |
+
 ## Installation
 
 1. Select the skill you want from the tables above.
@@ -112,6 +121,8 @@ Reasoning frameworks for markets and economics: game theory, feedback loops, exp
 * “Is my view that rate cuts will be smaller than expected already priced? Use Beauty Contest.”
 * “Ripple map of a 25% tariff on semiconductor imports.”
 * “Scenarios for a US recession by end-2027, with signposts I can track.”
+* “Flip-check this agent log: did it talk itself out of the right call?”
+* “/overthink-study: does high reasoning effort hurt FOMC decision calls versus low effort?”
 
 ## About This Repository
 
