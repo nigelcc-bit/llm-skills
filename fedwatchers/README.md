@@ -9,6 +9,7 @@ Skills that cover the full FOMC cycle: what is priced, what is being said, what 
 | [Fed Priced](fed-priced.skill) | Meeting-by-meeting implied path and probabilities from futures, versus the dot plot. | Chat |
 | [Statement Delta](statement-delta.skill) | Redline of the new FOMC statement versus the last, scored hawkish or dovish against pricing. | Chat |
 | [Fedspeak Score](fedspeak-score.skill) | Role-weighted hawk-dove score for a Fed speech, focused on shifts from the speaker's own prior stance. | Chat (also a Discord bot post) |
+| [Data Release Brief](data-release-brief.skill) | Briefs a new US data release: plain-language definition, print vs consensus and prior, headline next to its excluding cuts, 3-5 years of history, a chart, and what it means for the Fed. | Chat |
 
 ## Research (Claude Code studies)
 
@@ -62,6 +63,11 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Give it:** the meeting date. Run it in the week before the meeting.
 - **Data:** everything above: Fed Priced, recent Fedspeak, the rule band and the data map. It notes anything it couldn't get.
 - **Example:** "Build an FOMC preview for 9 Dec with scenarios and conditional reads I can score afterwards."
+
+### Data Release Brief (Chat)
+- **Give it:** the release (CPI, PCE, payrolls, JOLTS, claims, GDP, retail sales, PPI, ISM) and, if you have it, the consensus number.
+- **Data:** your own archived series first, then FRED series codes listed in the skill's release catalog, BLS or BEA. Consensus needs a provider you can access; otherwise it says it is missing and does not estimate it. Some FRED survey series (for example consumer sentiment) can lag or be withheld, and the skill flags that.
+- **Example:** "CPI is out. Brief me: headline vs core vs supercore, the last 4 years, and what it means for the Fed."
 
 ## Suggested loop per meeting
 
