@@ -14,6 +14,7 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 | [Tree Diagram Summary](general-purpose/summary-tree-diagram.skill) | Summarises material as a tree diagram of main ideas and sub-points. |
 | [Mind Map Summary](general-purpose/summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
 | [MBB Summary Widget](general-purpose/summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
+| [Status Report](general-purpose/status-report.skill) | Catch-up across a set of research repos: decisions waiting, new findings, follow-up data checked against triggers, and next actions. |
 
 ## Finance & Business
 
@@ -27,6 +28,7 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | [Retail Investor View](finance-business/retail-investor-view.skill) | Model retail as counterparty flow and audit small-book constraints, edge, and behavioural failure modes. | Chat |
 | [Institutional Investor View](finance-business/institutional-investor-view.skill) | Model institutions as constrained agents: forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
 | [Data Research Report](finance-business/data-research-report.skill) | Data-heavy research note with falsifiable calls, plus a repo-ready markdown copy, chart pack and prediction log. | Chat (doc artifact) + files |
+| [Chart Pack](finance-business/chart-pack.skill) | House research charts as repo-ready PNG, SVG and CSV files plus a CHARTS.md index. | Chat + Claude Code |
 | [Move Attribution](finance-business/move-attribution.skill) | Market, sector, factor or stock-specific: what drove a stock's move. | Chat |
 | [Cross-Asset Check](finance-business/cross-asset-check.skill) | Do credit, rates, the dollar and commodities confirm the equity move? | Chat |
 | [Breadth Internals](finance-business/breadth-internals.skill) | Breadth and concentration under the index; rotation or market-wide. | Chat |
@@ -63,6 +65,7 @@ Skills covering the FOMC cycle from pricing to post-meeting reaction. Details an
 | [FOMC Reaction](fedwatchers/fomc-reaction.skill) | Policy surprise and the 10y split into path vs term premium. | Chat + Claude Code |
 | [Reaction Function](fedwatchers/reaction-function.skill) | Taylor-rule band vs actual and priced rates; is the Fed behind the curve? | Chat + Claude Code |
 | [Data Surprise Map](fedwatchers/data-surprise-map.skill) | Which macro releases move the 2y now, per unit of surprise. | Chat + Claude Code |
+| [Data Release Brief](fedwatchers/data-release-brief.skill) | New US data release: definition, print vs consensus, excluding cuts, 3-5 year history, chart, Fed read. | Chat |
 | [FOMC Preview](fedwatchers/fomc-preview.skill) | Full pre-meeting brief with scenarios and scoreable conditional reads. | Chat (doc artifact) |
 
 ## Qualitative Frameworks
@@ -88,6 +91,8 @@ Checks on whether an LLM or agent output can be trusted: verdict flips in long r
 | --- | --- | --- |
 | [Flip Check](agent-quality/flip-check.skill) | Finds every verdict reversal in a long analysis and labels it new evidence, logical drift, misread input or calculation error. | Chat (makes Claude Code prompt for the exact protocol) |
 | [Overthink Study](agent-quality/overthink-study.skill) | Pre-registered test of whether more reasoning makes an LLM's market calls worse. | Chat (makes Claude Code prompt) |
+| [Harness Audit](agent-quality/harness-audit.skill) | Audits a skill, prompt or persona for overfitting; labels each block keep, rewrite or prune. | Chat |
+| [Evolve Gate](agent-quality/evolve-gate.skill) | Decides whether to keep an edit: leak, noise-floor and cost gates, with a ledger line. | Chat (makes Claude Code prompt) |
 
 ## Installation
 
@@ -123,6 +128,9 @@ Checks on whether an LLM or agent output can be trusted: verdict flips in long r
 * “Scenarios for a US recession by end-2027, with signposts I can track.”
 * “Flip-check this agent log: did it talk itself out of the right call?”
 * “/overthink-study: does high reasoning effort hurt FOMC decision calls versus low effort?”
+* “CPI is out. Brief me on it with the excluding cuts and what it means for the Fed.”
+* “Chart pack for this study, ready for the README.”
+* “Harness-audit this bot persona, then evolve-gate my v2 edit.”
 
 ## About This Repository
 

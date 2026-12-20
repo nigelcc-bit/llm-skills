@@ -22,6 +22,7 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | Skill | Purpose | Works in |
 | --- | --- | --- |
 | [Data Research Report](data-research-report.skill) | Data-heavy, chart-driven research note (navy on white) with falsifiable calls, plus a markdown copy, chart pack and prediction log for a repo. | Chat (doc artifact) + files |
+| [Chart Pack](chart-pack.skill) | The house research charts as repo-ready PNG, SVG and CSV files plus a CHARTS.md index, each tied to a research method. The lightweight, chart-only version of Data Research Report. | Chat + Claude Code (writes files) |
 
 ## Market research: US stocks and indicators
 
@@ -112,6 +113,11 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Give it:** the target (default real GDP, current quarter) and the indicator list or the default set.
 - **Data:** FRED/ALFRED series (PAYEMS, UNRATE, ICSA, INDPRO, RRSFS, PCEC96, HOUST, PERMIT, W875RX1, DGORDER, GDPC1) plus surveys you can access.
 - **Example:** "Build the US growth nowcast and tell me which release moved it most this month."
+
+### Chart Pack (Chat + Claude Code)
+- **Give it:** the study or table the charts should come from, and the method each chart should show (base rate, event study, lead-lag, scorecard and so on). Say whether it is for a README or a quick look in chat.
+- **Data:** your own CSVs or study outputs. Values that are estimated rather than copied from a source are starred and flagged in the source line.
+- **Example:** "Chart pack for the term-premium study: base-rate bar, event-study line and a lead-lag chart, ready for the README."
 
 ## Suggested pairing
 
