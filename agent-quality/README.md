@@ -31,7 +31,7 @@ Two skills built on "Thinking Past the Answer" (Caldarella et al., 2026): long r
 
 ## Agent evolution
 
-Two skills for improving a skill, prompt, bot persona or agent harness without fooling yourself. They follow the regularised, noise-aware acceptance logic in "Reasoning-Regularised Self-Improvement" (Xia et al., 2026) and general overfitting practice.
+Two skills for improving a skill, prompt, bot persona or agent harness without fooling yourself. They follow the regularised, noise-aware acceptance logic in "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses" (Xia et al., 2026) and general overfitting practice.
 
 | Skill | What it answers | Method source | Works in |
 | --- | --- | --- | --- |
@@ -50,8 +50,39 @@ Two skills for improving a skill, prompt, bot persona or agent harness without f
 
 ### evolve-gate (Chat, makes Claude Code prompt)
 - **Give it:** the old and new versions, their scores, token cost per run, and the noise-run results if you have them.
-- **Data:** it needs N >= 10 runs of the unchanged version to set the noise floor. If the cost coefficient has not been calibrated, the verdict is marked provisional.
+- **Data:** it needs at least 5 runs of the unchanged version to set the noise floor. If the cost coefficient has not been calibrated, the verdict is marked provisional.
 - **Example:** "v2 scored 0.04 higher than v1 and costs 20% more tokens. Evolve-gate it."
+
+## Evaluation
+
+Three skills for measuring whether a skill, bot or simulation is worth trusting. They use the grading rules from "Agents' Last Exam" (Sun et al., 2026): checkable tests first, narrow yes/no judge checks only where needed, hard gates before quality scores and a private held-out set. They add abstention metrics from "UnCommit" (Nguyen et al., 2026) and simulation robustness from "Light Society" (Guan et al., 2026).
+
+| Skill | What it answers | Method source | Works in |
+| --- | --- | --- | --- |
+| [skill-bakeoff](skill-bakeoff.skill) | Does this skill or bot beat the plain model on the same tasks, by more than noise and enough to pay for its cost? | Head-to-head test against a plain prompt (gstack evals); gate-and-score grading (Sun et al. 2026); task-level bootstrap (Xia et al. 2026) | Chat + Claude Code |
+| [sim-check](sim-check.skill) | Is a simulated-agent result a finding, or an artefact of one model, one prompt wording or one seed? | Robustness across models, wordings and seeds; stand-in model selection (Guan et al. 2026); contamination (Morris et al. 2025) | Chat + Claude Code |
+| [abstain-check](abstain-check.skill) | Does the agent answer when it should stay quiet, or stay quiet when it could answer? | False-commit and false-abstain rates at matched answer rates (Nguyen et al. 2026) | Chat + Claude Code |
+
+## How they connect (evaluation)
+- **Start with** skill-bakeoff before keeping any new skill or bot. It uses abstain-check when tasks allow "not enough evidence".
+- **Then** evolve-gate for each later edit, and harness-audit to diagnose a skill that gets CUT.
+- **Use** sim-check on any LLM-simulation result before trusting it.
+- **Test it:** small-sample-truth for intervals on every rate.
+
+### skill-bakeoff (Chat + Claude Code)
+- **Give it:** the skill and the plain prompt, 15 to 40 real tasks split into a dev set and a private held-out set, and what a correct output must contain.
+- **Data:** your own task examples. Checks are written before any run and never changed after seeing held-out results. The 2x cost line and 15-task minimum are starting guesses.
+- **Example:** "Skill-bakeoff my fed-priced skill against a plain prompt on 20 past FOMC meetings."
+
+### sim-check (Chat + Claude Code)
+- **Give it:** the claim with its number, the models and prompt used, runs and seeds, any stand-in model, and event dates with each model's training cutoff.
+- **Data:** the simulation's own runs. A HOLDS verdict is about the simulation only unless compared with real data.
+- **Example:** "Sim-check this: simulated retail agents bought the dip 62% of the time."
+
+### abstain-check (Chat + Claude Code)
+- **Give it:** at least 30 agent outputs, each case labelled answerable or should-abstain before scoring.
+- **Data:** your own labelled cases. The 15% threshold for CALIBRATED is a starting guess.
+- **Example:** "Abstain-check this watcher bot: does it post even when nothing happened?"
 
 ## Sources
 
@@ -60,6 +91,15 @@ Papers:
 - Chen, X. et al. (2025). Do NOT Think That Much for 2+3=? On the Overthinking of o1-like LLMs. ICML.
 - Muennighoff, N. et al. (2025). s1: Simple test-time scaling. EMNLP.
 - McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika.
-- Xia et al. (2026). Reasoning-Regularised Self-Improvement. arXiv:2609.24972.
+- Xia, P. et al. (2026). RRSI: Regularized Recursive Self-Improvement of Agent Harnesses. arXiv:2609.24972.
 - Hastie, T., Tibshirani, R. and Friedman, J. (2009). The Elements of Statistical Learning, 2nd ed., Ch. 3.
 - Goodhart, C. (1975). Problems of monetary management: the U.K. experience.
+- Sun, Y. et al. (2026). Agents' Last Exam. arXiv:2606.05405.
+- Nguyen, V. et al. (2026). UnCommit: Unlearning Overcommitment to Reduce Hallucinations in Large Language Models. arXiv:2612.03002.
+- Guan, H. et al. (2026). Modeling Earth-Scale Human-Like Societies with One Billion Agents. arXiv:2506.12078.
+- Morris, J. X. et al. (2025). How much do language models memorize? arXiv:2505.24832.
+- Kalai, A. T., Nachum, O., Vempala, S. S. and Zhang, E. (2025). Why Language Models Hallucinate. arXiv:2509.04664.
+- Efron, B. and Tibshirani, R. (1993). An Introduction to the Bootstrap. Chapman and Hall.
+
+Repositories:
+- garrytan/gstack (2026), public evals: test each skill against the plain model and delete what loses.
