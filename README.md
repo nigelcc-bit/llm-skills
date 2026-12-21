@@ -10,7 +10,7 @@ A collection of reusable AI skills for structured thinking, questioning, discuss
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [Question Mode](general-purpose/question-mode.skill)                 | Explains topics clearly and answers questions using a structured, educational approach.                  |
 | [Discussion Mode](general-purpose/discussion-mode.skill)             | Explores ideas conversationally, challenges assumptions, and considers opposing perspectives.            |
-| [LLM Council](general-purpose/llm-council.skill)                     | Uses multiple AI-advisor perspectives to evaluate difficult questions and produce a balanced conclusion. |
+| [LLM Council](general-purpose/llm-council.skill)                     | Five advisors give verdicts and evidence-backed checks, combined by a fixed rule into PROCEED, CHANGE, STOP or INSUFFICIENT EVIDENCE. |
 | [Tree Diagram Summary](general-purpose/summary-tree-diagram.skill) | Summarises material as a tree diagram of main ideas and sub-points. |
 | [Mind Map Summary](general-purpose/summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
 | [MBB Summary Widget](general-purpose/summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
@@ -85,7 +85,7 @@ Reasoning frameworks for markets and economics: game theory, feedback loops, exp
 
 ## Agent Quality
 
-Checks on whether an LLM or agent output can be trusted: verdict flips in long reasoning, and whether more reasoning helps or hurts. Details and how-to-use instructions in [agent-quality/README.md](agent-quality/README.md).
+Checks on whether an LLM or agent output can be trusted, and whether a skill or edit is really an improvement: verdict flips, overthinking, overfitting, edit gates, head-to-head tests against a plain prompt, simulation robustness and abstention. Details and how-to-use instructions in [agent-quality/README.md](agent-quality/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
@@ -93,6 +93,9 @@ Checks on whether an LLM or agent output can be trusted: verdict flips in long r
 | [Overthink Study](agent-quality/overthink-study.skill) | Pre-registered test of whether more reasoning makes an LLM's market calls worse. | Chat (makes Claude Code prompt) |
 | [Harness Audit](agent-quality/harness-audit.skill) | Audits a skill, prompt or persona for overfitting; labels each block keep, rewrite or prune. | Chat |
 | [Evolve Gate](agent-quality/evolve-gate.skill) | Decides whether to keep an edit: leak, noise-floor and cost gates, with a ledger line. | Chat (makes Claude Code prompt) |
+| [Skill Bakeoff](agent-quality/skill-bakeoff.skill) | Tests a skill or bot against the plain model on the same tasks: KEEP, CUT or INCONCLUSIVE. | Chat + Claude Code |
+| [Sim Check](agent-quality/sim-check.skill) | Checks whether an LLM-simulation result survives other models, prompt wordings and seeds. | Chat + Claude Code |
+| [Abstain Check](agent-quality/abstain-check.skill) | Measures false commits and false abstains: does the agent know when to stay quiet? | Chat + Claude Code |
 
 ## Installation
 
@@ -128,6 +131,8 @@ Checks on whether an LLM or agent output can be trusted: verdict flips in long r
 * “Scenarios for a US recession by end-2027, with signposts I can track.”
 * “Flip-check this agent log: did it talk itself out of the right call?”
 * “/overthink-study: does high reasoning effort hurt FOMC decision calls versus low effort?”
+* “Skill-bakeoff my fed-priced skill against a plain prompt on 20 past FOMC meetings.”
+* “Abstain-check this watcher bot: does it post even when nothing happened?”
 * “CPI is out. Brief me on it with the excluding cuts and what it means for the Fed.”
 * “Chart pack for this study, ready for the README.”
 * “Harness-audit this bot persona, then evolve-gate my v2 edit.”
