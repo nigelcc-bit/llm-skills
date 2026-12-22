@@ -66,6 +66,9 @@ The skill tables below, then Installation.
 | [Tree Diagram Summary](general-purpose/summary-tree-diagram.skill) | Summarises material as a tree diagram of main ideas and sub-points. |
 | [Mind Map Summary](general-purpose/summary-mindmap.skill)            | Organises key ideas and relationships into a compact mind-map structure.                                 |
 | [MBB Summary Widget](general-purpose/summary-mbb-widget.skill)       | Produces an executive-style summary inspired by management-consulting communication.                     |
+| [Paper Explainer](general-purpose/paper-explainer.skill) | Plain-language walkthrough of a research paper so you understand it without reading it end to end. |
+| [Plain Meaning](general-purpose/plain-meaning.skill) | Explains slides, chapters or term lists concept by concept: two-sentence meaning, example, memory hook, and trap warnings for paired concepts. |
+| [Sci Evaluation](general-purpose/sci-evaluation-1.skill) | Lightweight evaluation lens: restate the claim, quantify with explicit assumptions, separate real risk from hype, say how it could be falsified, end with a decision and confidence. |
 | [Status Report](general-purpose/status-report.skill) | Catch-up across a set of research repos: decisions waiting, new findings, follow-up data checked against triggers, and next actions. |
 
 ## Finance & Business
@@ -181,6 +184,9 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 * “Is my view that rate cuts will be smaller than expected already priced? Use Beauty Contest.”
 * “Ripple map of a 25% tariff on semiconductor imports.”
 * “Scenarios for a US recession by end-2027, with signposts I can track.”
+* “Explain this paper to me in plain language.”
+* “Plain-meaning: break down these lecture slides so I remember them.”
+* “Sci-evaluation: is this claim real or hype?”
 * “Flip-check this agent log: did it talk itself out of the right call?”
 * “/overthink-study: does high reasoning effort hurt FOMC decision calls versus low effort?”
 * “Skill-bakeoff my fed-priced skill against a plain prompt on 20 past FOMC meetings.”
