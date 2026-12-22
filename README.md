@@ -148,6 +148,7 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 | [Overthink Study](agent-quality/overthink-study.skill) | Pre-registered test of whether more reasoning makes an LLM's market calls worse. | Chat (makes Claude Code prompt) |
 | [Harness Audit](agent-quality/harness-audit.skill) | Audits a skill, prompt or persona for overfitting; labels each block keep, rewrite or prune. | Chat |
 | [Evolve Gate](agent-quality/evolve-gate.skill) | Decides whether to keep an edit: leak, noise-floor and cost gates, with a ledger line. | Chat (makes Claude Code prompt) |
+| [Lesson Distill](agent-quality/lesson-distill.skill) | Turns one run and its outcome into one short, evidence-linked lesson. Untested. | Chat |
 | [Skill Bakeoff](agent-quality/skill-bakeoff.skill) | Tests a skill or bot against the plain model on the same tasks: KEEP, CUT or INCONCLUSIVE. | Chat + Claude Code |
 | [Sim Check](agent-quality/sim-check.skill) | Checks whether an LLM-simulation result survives other models, prompt wordings and seeds. | Chat + Claude Code |
 | [Abstain Check](agent-quality/abstain-check.skill) | Measures false commits and false abstains: does the agent know when to stay quiet? | Chat + Claude Code |
