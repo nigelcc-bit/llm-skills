@@ -50,7 +50,7 @@ Two skills for improving a skill, prompt, bot persona or agent harness without f
 
 ### evolve-gate (Chat, makes Claude Code prompt)
 - **Give it:** the old and new versions, their scores, token cost per run, and the noise-run results if you have them.
-- **Data:** it needs at least 5 runs of the unchanged version to set the noise floor. If the cost coefficient has not been calibrated, the verdict is marked provisional.
+- **Data:** it needs at least 9 runs of the unchanged version to set the noise floor. If the cost coefficient has not been calibrated, the verdict is marked provisional.
 - **Example:** "v2 scored 0.04 higher than v1 and costs 20% more tokens. Evolve-gate it."
 
 ## Evaluation
