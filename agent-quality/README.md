@@ -31,16 +31,18 @@ Two skills built on "Thinking Past the Answer" (Caldarella et al., 2026): long r
 
 ## Agent evolution
 
-Two skills for improving a skill, prompt, bot persona or agent harness without fooling yourself. They follow the regularised, noise-aware acceptance logic in "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses" (Xia et al., 2026) and general overfitting practice.
+Three skills for improving a skill, prompt, bot persona or agent harness without fooling yourself. They follow the regularised, noise-aware acceptance logic in "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses" (Xia et al., 2026) and general overfitting practice.
 
 | Skill | What it answers | Method source | Works in |
 | --- | --- | --- | --- |
 | [harness-audit](harness-audit.skill) | Is this skill, prompt or persona overfit to one grader, task type or genre, and which blocks should be kept, rewritten or pruned? | Overfitting audit by block; Goodhart's law | Chat |
 | [evolve-gate](evolve-gate.skill) | Should I keep this edit? Leak critic, noise floor, cost gate and a stricter rule when the gain is inside the noise. | Regularised acceptance gates (Xia et al. 2026); shrinkage (Hastie et al. 2009) | Chat (makes Claude Code prompt for the noise runs) |
+| [lesson-distill](lesson-distill.skill) | What one lesson should the next run take from this run? **Untested.** | Idea from ReasoningBank (Ouyang et al. 2026) | Chat |
 
 ## How they connect (evolution)
 - **Start with** harness-audit before any improvement loop, so you are not optimising an overfit base.
 - **Then** run each edit through evolve-gate, which keeps a ledger line per round.
+- **After a run with a clear outcome,** lesson-distill proposes one lesson. Treat it as an edit and gate it like any other.
 - **Not for:** judging whether a final market call is right.
 
 ### harness-audit (Chat)
@@ -52,6 +54,11 @@ Two skills for improving a skill, prompt, bot persona or agent harness without f
 - **Give it:** the old and new versions, their scores, token cost per run, and the noise-run results if you have them.
 - **Data:** it needs at least 9 runs of the unchanged version to set the noise floor. If the cost coefficient has not been calibrated, the verdict is marked provisional.
 - **Example:** "v2 scored 0.04 higher than v1 and costs 20% more tokens. Evolve-gate it."
+
+### lesson-distill (Chat)
+- **Give it:** one run (log, output or post), its outcome, who or what judged it, and a link or id.
+- **Data:** none beyond the run. Never a run from a held-out set. Not yet tested against a plain prompt.
+- **Example:** "Lesson-distill this run: the tests failed after the agent said it was done."
 
 ## Evaluation
 
@@ -93,6 +100,7 @@ Papers:
 - McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika.
 - Xia, P. et al. (2026). RRSI: Regularized Recursive Self-Improvement of Agent Harnesses. arXiv:2609.24972.
 - Hastie, T., Tibshirani, R. and Friedman, J. (2009). The Elements of Statistical Learning, 2nd ed., Ch. 3.
+- Ouyang, S. et al. (2026). ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory. ICLR. arXiv:2509.25140.
 - Goodhart, C. (1975). Problems of monetary management: the U.K. experience.
 - Sun, Y. et al. (2026). Agents' Last Exam. arXiv:2606.05405.
 - Nguyen, V. et al. (2026). UnCommit: Unlearning Overcommitment to Reduce Hallucinations in Large Language Models. arXiv:2612.03002.
