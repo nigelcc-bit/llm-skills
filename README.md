@@ -92,6 +92,10 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | [Fragility Gauge](finance-business/fragility-gauge.skill) | Absorption ratio and effective number of bets: how crowded is the market? | Chat + Claude Code |
 | [Filing Language Delta](finance-business/filing-language-delta.skill) | What changed in a 10-K, 10-Q or earnings call, and does it matter? | Chat |
 | [Growth Nowcast](finance-business/growth-nowcast.skill) | US growth nowcast from many indicators, and which release moved it. | Claude Code |
+| [Risk Analysis Framework](finance-business/risk-analysis-framework.skill) | Full portfolio risk review: effective bets, stress correlation, crowding and a momentum crash-state check. | Chat + Claude Code |
+| [Event Gap](finance-business/event-gap.skill) | The move options price for one event, and whether your gap assumption is wide enough. | Chat |
+| [Drift Check](finance-business/drift-check.skill) | Is any tradable drift left after the news? Default answer for large stocks: no. | Chat |
+| [Exit Plan](finance-business/exit-plan.skill) | Profit-take, stop and time limit simulated from your stated view. | Chat + Claude Code |
 
 ## Quant Research
 
@@ -105,6 +109,9 @@ Quick-analysis and medium-research skills built on published methods (fat tails,
 | [Tail Audit](quant-research/tail-audit.skill) | Gaussian vs multivariate-t fits: does the conclusion flip under fat tails? | Chat + Claude Code |
 | [Regime Read](quant-research/regime-read.skill) | Current regime from filtered HMM probabilities, with the look-ahead gap shown. | Chat + Claude Code |
 | [Correlation Drivers](quant-research/correlation-drivers.skill) | Why correlations changed: DCC-GARCH plus driver regressions in differences. | Chat + Claude Code |
+| [Risk Budget](quant-research/risk-budget.skill) | Turns a drawdown you refuse to hit into per-trade and total risk limits. | Chat + Claude Code |
+| [Odds Anchor](quant-research/odds-anchor.skill) | Moves a forecast away from the base rate only as far as its track record has earned. | Chat |
+| [Edge Monitor](quant-research/edge-monitor.skill) | Is a trading edge proven yet? Stays valid when checked after every trade. | Chat + Claude Code |
 | [Method to Study](quant-research/method-to-study.skill) | Turns an idea into a pre-registered study and a Claude Code build prompt. | Chat (makes Claude Code prompt) |
 | [Agent Spec](quant-research/agent-spec.skill) | Designs or reviews Discord AI agents: what they optimise and how they fail. | Chat (makes Claude Code prompt) |
 
@@ -152,6 +159,7 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 | [Skill Bakeoff](agent-quality/skill-bakeoff.skill) | Tests a skill or bot against the plain model on the same tasks: KEEP, CUT or INCONCLUSIVE. | Chat + Claude Code |
 | [Sim Check](agent-quality/sim-check.skill) | Checks whether an LLM-simulation result survives other models, prompt wordings and seeds. | Chat + Claude Code |
 | [Abstain Check](agent-quality/abstain-check.skill) | Measures false commits and false abstains: does the agent know when to stay quiet? | Chat + Claude Code |
+| [Agent Alpha Check](agent-quality/agent-alpha-check.skill) | Is a stock-picking agent adding skill, or only market and factor exposure? | Chat + Claude Code |
 
 ## Installation
 
@@ -195,6 +203,9 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 * “CPI is out. Brief me on it with the excluding cuts and what it means for the Fed.”
 * “Chart pack for this study, ready for the README.”
 * “Harness-audit this bot persona, then evolve-gate my v2 edit.”
+* “Risk budget: I refuse to lose 20%, at most a 10% chance. Set my limits.”
+* “What gap is priced for NVDA earnings, and am I sized for it?”
+* “Is my stock-picking bot any good, or is it just riding the sector?”
 
 ## About This Repository
 

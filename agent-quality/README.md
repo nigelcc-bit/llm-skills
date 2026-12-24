@@ -91,6 +91,18 @@ Three skills for measuring whether a skill, bot or simulation is worth trusting.
 - **Data:** your own labelled cases. The 15% threshold for CALIBRATED is a starting guess.
 - **Example:** "Abstain-check this watcher bot: does it post even when nothing happened?"
 
+## Agent track records
+
+| Skill | What it answers | Method source | Works in |
+| --- | --- | --- | --- |
+| [agent-alpha-check](agent-alpha-check.skill) | Does a stock-picking agent add selection skill, or only market, sector and factor exposure? | Matched random picks and factor alpha (Wang 2026); evidence reporting (Zhang 2026) | Chat (makes prompt) / Claude Code |
+
+### agent-alpha-check (Chat, makes prompt / Claude Code)
+- **Give it:** every decision with timestamps, the full stock pool, model version and training cutoff.
+- **Data:** prices for the whole pool, plus factor returns. It stops if only winning or closed picks were logged.
+- **Example:** "Is my stock-picking bot any good, or is it just riding AI stocks?"
+- **Pairs with:** edge-monitor in quant-research for the live record.
+
 ## Sources
 
 Papers:
@@ -108,6 +120,8 @@ Papers:
 - Morris, J. X. et al. (2025). How much do language models memorize? arXiv:2505.24832.
 - Kalai, A. T., Nachum, O., Vempala, S. S. and Zhang, E. (2025). Why Language Models Hallucinate. arXiv:2509.04664.
 - Efron, B. and Tibshirani, R. (1993). An Introduction to the Bootstrap. Chapman and Hall.
+- Wang, J. (2026). LLM Trading Agents Earn Beta, Not Alpha: A Look-Ahead-Free Benchmark. arXiv:2611.19530.
+- Zhang, H. (2026). Short Windows, Unmodelled Costs, Unknown Cutoffs: A Pre-Registered Evidence Audit of 91 LLM Trading Papers. arXiv:2611.18934.
 
 Repositories:
 - garrytan/gstack (2026), public evals: test each skill against the plain model and delete what loses.
