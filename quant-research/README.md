@@ -18,6 +18,14 @@ Skills for quick analysis and medium-difficulty market research, built on method
 | [Regime Read](regime-read.skill) | Current regime from filtered HMM probabilities, with the look-ahead gap shown; Kalman beta. | Russell and Norvig Ch15; Blum et al. Ch9 | Chat (plans + Claude Code prompt) / Claude Code (runs it) |
 | [Correlation Drivers](correlation-drivers.skill) | Why correlations changed: DCC-GARCH plus driver regressions in differences. | Tronzano (2020) in Liu and Sathye; Engle (2002) | Chat (plans + Claude Code prompt) / Claude Code (runs it) |
 
+## Trade sizing and track records
+
+| Skill | Purpose | Method source | Works in |
+| --- | --- | --- | --- |
+| [Risk Budget](risk-budget.skill) | Per-trade and total risk limits from a drawdown you refuse to hit, with correlated trades counted as fewer bets. | Busseti, Ryu and Boyd (2016) | Chat / Claude Code |
+| [Odds Anchor](odds-anchor.skill) | Pool a forecast with a base rate or market price, weighted by its resolved track record. | Tiwari, Bandaru and Ji (2026) | Chat |
+| [Edge Monitor](edge-monitor.skill) | Anytime-valid test of a live or shadow record, plus normal drawdown length and depth. | Waudby-Smith and Ramdas; Rej, Seager and Bouchaud (2017) | Chat / Claude Code |
+
 ## Workflow and agents
 
 | Skill | Purpose | Works in |
@@ -60,6 +68,21 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Data:** asset prices from a market-data connector; macro drivers from FRED (e.g. breakevens T10YIE, real yields DFII10, VIX, policy uncertainty).
 - **Example:** "Why did the stock-bond correlation turn positive? Test inflation surprises, real yields and the equity risk premium, daily since 2000."
 
+### Risk Budget (Chat / Claude Code)
+- **Give it:** the drawdown you refuse to hit, how likely it may be, your record in R, and how many trades are open at once.
+- **Data:** your own trade log.
+- **Example:** "I refuse to lose 20%, at most a 10% chance. 11 wins in 20, average win 1.5R, 4 trades open in one theme. Set my limits."
+
+### Odds Anchor (Chat)
+- **Give it:** a claim that resolves yes or no on a date, the forecast, and the log of resolved calls if there is one.
+- **Data:** a market-implied number or a measured base rate.
+- **Example:** "My bot says 65% that MU closes higher 20 days from now. Anchor it. No track record yet."
+
+### Edge Monitor (Chat / Claude Code)
+- **Give it:** closed trades in R in time order, the theme of each, and the edge you expected beforehand.
+- **Data:** your own live or shadow log.
+- **Example:** "Here are 45 shadow trades in R. I expected 0.3R each. Is the edge real, and is this drawdown normal?"
+
 ### Method to Study (Chat)
 - **Give it:** the idea or method in a sentence, what you want to learn, and any data you already have in mind.
 - **Data:** none yet. It writes the plan and the data checks, then the Claude Code prompt.
@@ -84,3 +107,8 @@ Papers:
 - Hill, B. (1975). A Simple General Approach to Inference About the Tail of a Distribution. *Annals of Statistics*.
 - Smith, J. and Winkler, R. (2006). The Optimizer's Curse. *Management Science*.
 - Tronzano, F. (2020). Safe-Haven Assets, Financial Crises, and Macroeconomic Variables. *JRFM* 13, 40 (in Liu and Sathye).
+- Baker, R. D. and McHale, I. G. (2013). Optimal Betting Under Parameter Uncertainty: Improving the Kelly Criterion. *Decision Analysis*.
+- Busseti, E., Ryu, E. K. and Boyd, S. (2016). Risk-Constrained Kelly Gambling. arXiv:1603.06183.
+- Rej, A., Seager, P. and Bouchaud, J.-P. (2017). You are in a drawdown. When should you start worrying? arXiv:1707.01457.
+- Tiwari, A., Bandaru, A. and Ji, H. (2026). When Do Language Models Add Value? Relative Competence in Hybrid Event Forecasting. arXiv:2609.12101.
+- Waudby-Smith, I. and Ramdas, A. Estimating means of bounded random variables by betting. arXiv:2010.09686.

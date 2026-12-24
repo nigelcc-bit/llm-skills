@@ -37,7 +37,16 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | [Filing Language Delta](filing-language-delta.skill) | What changed in a 10-K, 10-Q or earnings call, and whether it matters. | Chat (screens in Claude Code) |
 | [Growth Nowcast](growth-nowcast.skill) | Dynamic-factor US growth nowcast and which release moved it. | Claude Code |
 
-These skills use the house output format bundled as `references/output-format.md` (verdict, confidence, data stamp, kill conditions).
+## Trades and portfolio risk
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Event Gap](event-gap.skill) | Strip normal volatility out of two option expiries to get the move priced for one event, then set a gap to size for. | Chat, with option quotes |
+| [Drift Check](drift-check.skill) | After earnings or other news, check size, speed, text against numbers and noise before entering late. | Chat |
+| [Exit Plan](exit-plan.skill) | Simulate your stated view to set a profit-take, stop and time limit, and test whether a stop helps at all. | Chat (makes prompt) / Claude Code |
+| [Risk Analysis Framework](risk-analysis-framework.skill) | Portfolio risk review by independent bets and economic driver, with stress tests, crowding and a momentum crash-state check. | Chat + Claude Code |
+
+These skills use the house output format bundled as `references/output-format.md` (verdict, confidence, data stamp, kill conditions). Risk Analysis Framework has its own output layout.
 
 ## How to use each skill
 
@@ -119,6 +128,26 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Data:** your own CSVs or study outputs. Values that are estimated rather than copied from a source are starred and flagged in the source line.
 - **Example:** "Chart pack for the term-premium study: base-rate bar, event-study line and a lead-lag chart, ready for the README."
 
+### Event Gap (Chat)
+- **Give it:** ticker, event date and session, at-the-money implied volatility for two expiries, and past event gaps.
+- **Data:** option quotes from a broker, past prices from a market-data connector. It stops if quotes are missing.
+- **Example:** "What gap is priced for NVDA earnings, and is a 9% gap assumption wide enough?"
+
+### Drift Check (Chat)
+- **Give it:** ticker, release time, the move so far, and why you expect more.
+- **Data:** the release, consensus on the same basis, prices.
+- **Example:** "AVGO is up 6% since the print yesterday. Is it too late to buy?"
+
+### Exit Plan (Chat makes prompt / Claude Code)
+- **Give it:** the move if right, the move if wrong, chance of being right, days, daily volatility and any event date.
+- **Data:** your own view, plus measured volatility.
+- **Example:** "I expect +8% in 20 days, 55% likely. If wrong, about -8%. Daily volatility 2.5%. Where do I get out?"
+
+### Risk Analysis Framework (Chat + Claude Code)
+- **Give it:** holdings with weights, total value, base currency, horizon, and the largest drawdown you can take.
+- **Data:** price history from a market-data connector; 13F holdings (filed with a lag) for crowding.
+- **Example:** "Stress test my book. How many independent bets do I really have, and is it crowded?"
+
 ## Suggested pairing
 
 1. Single name: `ceo-lens` + `cfo-lens` for operations and funding, then `cio-lens` to size.
@@ -126,6 +155,7 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 3. Full write-up: `/data-research-report` when the answer needs exhibits and a document rather than an in-chat verdict.
 4. Selloff read: `drawdown-anatomy` + `breadth-internals` + `cross-asset-check`, then `move-attribution` on the names you care about.
 5. New indicator: run `indicator-lead-test` before adding anything to a study or to `growth-nowcast`.
+6. New trade: `drift-check` if the news is out, then `event-gap`, `risk-budget` (in quant-research) and `exit-plan`. Use `risk-analysis-framework` for the whole book.
 
 ## Sources (market research skills)
 
@@ -142,3 +172,15 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - Russell, S. and Norvig, P. *Artificial Intelligence: A Modern Approach*, 3rd ed. 2010.
 - Theil, H. *Economics and Information Theory*. 1967.
 - Welch, I. and Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. *Review of Financial Studies*.
+
+## Sources (trades and portfolio risk)
+
+- Akepanidtaworn, K., Di Mascio, R., Imas, A. and Schmidt, L. (2021). Selling Fast and Buying Slow. NBER Working Paper 29076.
+- Brown, G. W., Howard, P. and Lundblad, C. T. (2022). Crowded Trades and Tail Risk. *Review of Financial Studies*.
+- Carr, P. and Lopez de Prado, M. (2014). Determining Optimal Trading Rules without Backtesting. arXiv:1408.1159.
+- Chen, Y., Kelly, B. and Xiu, D. (2026). Expected Returns and Large Language Models. arXiv:2612.17923.
+- Daniel, K. and Moskowitz, T. J. (2016). Momentum Crashes. *Journal of Financial Economics*.
+- Dubinsky, A., Johannes, M., Kaeck, A. and Seeger, N. J. (2019). Option Pricing of Earnings Announcement Risks. *Review of Financial Studies*.
+- Kaminski, K. M. and Lo, A. W. (2014). When Do Stop-Loss Rules Stop Losses? *Journal of Financial Markets*.
+- Leung, T. and Santoli, M. (2014). Accounting for Earnings Announcements in the Pricing of Equity Options. arXiv:1412.8414.
+- Martineau, C. (2022). Rest in Peace Post-Earnings Announcement Drift. *Critical Finance Review*.
