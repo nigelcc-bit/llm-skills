@@ -1,6 +1,6 @@
 # Finance & Business Skills
 
-Executive lenses, investor views, US stock and indicator research tools, and data-heavy research notes for company, portfolio, and market questions. Default output for the lenses and views is in-chat; the data research report produces a document artifact.
+Executive lenses, investor views, deal and estimate tools, US stock and indicator research tools, and data-heavy research notes for company, portfolio, and market questions. Default output for the lenses and views is in-chat; the data research report produces a document artifact.
 
 ## Executive lenses (chat)
 
@@ -16,6 +16,13 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | --- | --- | --- |
 | [Retail Investor View](retail-investor-view.skill) | Model retail as measurable counterparty flow, and audit your own small-book constraints, edge, and behavioural failure modes. | Chat |
 | [Institutional Investor View](institutional-investor-view.skill) | Model institutions as constrained agents: which cohort owns this, forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
+
+## Deals and estimates
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Hurdle Model](hurdle-model.skill) | What must be true for a deal, project or spending boom to pay, how far off today is, and which driver decides it. | Chat (bundled Python calculator) |
+| [Deal Negotiation](deal-negotiation.skill) | Prepare, practise or review a negotiation: alternatives, walk-away numbers, terms to trade and the order of moves. | Chat |
 
 ## Research deliverable
 
@@ -76,6 +83,16 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Give it:** the name or trade, and whether you want positioning, counterparty, or asymmetry (gap vs what a fund can own).
 - **Data:** ownership and filings (with lag stated), index/rebalance calendar, known mandate constraints; do not treat stale 13F data as live books.
 - **Example:** "Institutional Investor View: who owns this, is the selling forced, and could a large fund even hold the size I'm considering?"
+
+### Hurdle Model (Chat)
+- **Give it:** the question, what counts as paying (a return, break-even or payback time), and any numbers you already have.
+- **Data:** filings, official data and comparable projects. Every input is labelled filed, reported, estimated or guess. For one listed stock, use a DCF instead.
+- **Example:** "Hurdle model for a new coffee shop: how many cups a day must it sell to earn 15%, and what matters most?"
+
+### Deal Negotiation (Chat)
+- **Give it:** what is being negotiated, your side, what happens if there is no deal, your limit, and any offers so far.
+- **Data:** your own facts plus public evidence on the other side. It will not invent rival bids or deadlines, and practice results are not evidence of how real people act.
+- **Example:** "Negotiate with me. I'm a private equity buyer, you're a family selling their business. Normal difficulty."
 
 ### Data Research Report (Chat → document)
 - **Give it:** the market, sector, company, or thematic question, the horizon, and any exhibits you already know you need.
@@ -156,6 +173,20 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 4. Selloff read: `drawdown-anatomy` + `breadth-internals` + `cross-asset-check`, then `move-attribution` on the names you care about.
 5. New indicator: run `indicator-lead-test` before adding anything to a study or to `growth-nowcast`.
 6. New trade: `drift-check` if the news is out, then `event-gap`, `risk-budget` (in quant-research) and `exit-plan`. Use `risk-analysis-framework` for the whole book.
+7. Deal or project: `hurdle-model` for the most you should pay, then `deal-negotiation` with that number as the walk-away. Add `game-theory-lens` and `incentive-map` (in qualitative-frameworks) to read the other side.
+
+## Sources (deals and estimates)
+
+- Brealey, R. A., Myers, S. C. and Allen, F. *Principles of Corporate Finance*. McGraw-Hill.
+- Capen, E. C., Clapp, R. V. and Campbell, W. M. (1971). Competitive Bidding in High-Risk Situations. *Journal of Petroleum Technology*.
+- Fisher, R. and Ury, W. *Getting to Yes*. Houghton Mifflin, 1981.
+- Flyvbjerg, B. (2006). From Nobel Prize to Project Management: Getting Risks Right. *Project Management Journal*.
+- Galinsky, A. D. and Mussweiler, T. (2001). First offers as anchors: The role of perspective-taking and negotiator focus. *Journal of Personality and Social Psychology*.
+- Lax, D. A. and Sebenius, J. K. *The Manager as Negotiator*. Free Press, 1986.
+- Raiffa, H. *The Art and Science of Negotiation*. Harvard University Press, 1982.
+- Rappaport, A. and Mauboussin, M. J. *Expectations Investing*. Harvard Business School Press, 2001.
+- Saltelli, A. and Annoni, P. (2010). How to avoid a perfunctory sensitivity analysis. *Environmental Modelling & Software*.
+- Schelling, T. C. *The Strategy of Conflict*. Harvard University Press, 1960.
 
 ## Sources (market research skills)
 
