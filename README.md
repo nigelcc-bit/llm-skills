@@ -82,7 +82,7 @@ The skill tables below, then Installation.
 
 ## Finance & Business
 
-Executive lenses, investor views, US stock and indicator research tools, and data-heavy research notes. Details and how-to-use instructions in [finance-business/README.md](finance-business/README.md).
+Executive lenses, investor views, deal and estimate tools, US stock and indicator research tools, and data-heavy research notes. Details and how-to-use instructions in [finance-business/README.md](finance-business/README.md).
 
 | Skill | Purpose | Works in |
 | --- | --- | --- |
@@ -91,6 +91,8 @@ Executive lenses, investor views, US stock and indicator research tools, and dat
 | [CFO Lens](finance-business/cfo-lens.skill) | Audit funding and earnings quality: cash conversion, cost of capital, covenants, accounting choices, and disclosure. | Chat |
 | [Retail Investor View](finance-business/retail-investor-view.skill) | Model retail as counterparty flow and audit small-book constraints, edge, and behavioural failure modes. | Chat |
 | [Institutional Investor View](finance-business/institutional-investor-view.skill) | Model institutions as constrained agents: forced vs chosen flow, crowding, calendar, and capacity gaps. | Chat |
+| [Hurdle Model](finance-business/hurdle-model.skill) | What must be true for a deal, project or boom to pay, and which driver decides it. Not yet tested against a plain prompt. | Chat |
+| [Deal Negotiation](finance-business/deal-negotiation.skill) | Prepare, practise or review a negotiation: walk-away numbers, terms to trade, order of moves. Not yet tested against a plain prompt. | Chat |
 | [Data Research Report](finance-business/data-research-report.skill) | Data-heavy research note with falsifiable calls, plus a repo-ready markdown copy, chart pack and prediction log. | Chat (doc artifact) + files |
 | [Chart Pack](finance-business/chart-pack.skill) | House research charts as repo-ready PNG, SVG and CSV files plus a CHARTS.md index. | Chat + Claude Code |
 | [Move Attribution](finance-business/move-attribution.skill) | Market, sector, factor or stock-specific: what drove a stock's move. | Chat |
@@ -214,6 +216,8 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 * “Harness-audit this bot persona, then evolve-gate my v2 edit.”
 * “Risk budget: I refuse to lose 20%, at most a 10% chance. Set my limits.”
 * “What gap is priced for NVDA earnings, and am I sized for it?”
+* “Hurdle model: what must be true for this project to pay, and how much can I pay for it?”
+* “Negotiate with me: I’m the buyer, you’re the seller.”
 * “Is my stock-picking bot any good, or is it just riding the sector?”
 
 ## About This Repository
