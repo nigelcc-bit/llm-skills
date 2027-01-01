@@ -48,7 +48,7 @@ flowchart LR
     class INS103,PFO102,MCK101,LMQ201,MAG202 cat
 ```
 
-Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app; their roster is drafted in `octopus-evolve/bots/` and they only read.
+Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app. Shared roster skills live in `grokbot-roster/`. Persona drafts stay in `octopus-evolve/bots/`. The bots only read.
 
 Yellow pills are outside open-source tools saved in an offline archive for this repo. A solid line is the main fit, a dotted line is an idea or support. None is wired in yet. What each codename is: [ATLAS toolbox](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md#toolbox).
 
@@ -59,11 +59,11 @@ Yellow pills are outside open-source tools saved in an offline archive for this 
 | Claude Code | Adds or edits skills on a branch, opens a PR. |
 | Nigel | Reviews and merges with a merge commit, then installs the `.skill` file in Claude. |
 | Claude and Claude Code | Load skills as the methods behind studies and reports. |
-| Grok bots | Skills are attached to each bot from its Knowledge tab, per the roster in octopus-evolve. |
+| Grok bots | Skills are attached to each bot from its Knowledge tab, per the roster in [grokbot-roster/README.md](grokbot-roster/README.md). |
 
 ### Start here
 
-The skill tables below, then Installation.
+The skill tables below, then Installation. This repo holds **83** skills across **7** folders.
 
 ## General-Purpose Skills
 
@@ -79,6 +79,8 @@ The skill tables below, then Installation.
 | [Plain Meaning](general-purpose/plain-meaning.skill) | Explains slides, chapters or term lists concept by concept: two-sentence meaning, example, memory hook, and trap warnings for paired concepts. |
 | [Sci Evaluation](general-purpose/sci-evaluation-1.skill) | Lightweight evaluation lens: restate the claim, quantify with explicit assumptions, separate real risk from hype, say how it could be falsified, end with a decision and confidence. |
 | [Status Report](general-purpose/status-report.skill) | Catch-up across a set of research repos: decisions waiting, new findings, follow-up data checked against triggers, and next actions. |
+| [Baby Explain](general-purpose/baby-explain.skill) | Short non-expert explanation when the previous answer was too dense and attention is short. |
+| [One-Paragraph Summary](general-purpose/summary-one-paragraph.skill) | Cuts reading time by about **70%** and leaves one paragraph. |
 
 ## Finance & Business
 
@@ -107,6 +109,15 @@ Executive lenses, investor views, deal and estimate tools, US stock and indicato
 | [Event Gap](finance-business/event-gap.skill) | The move options price for one event, and whether your gap assumption is wide enough. | Chat |
 | [Drift Check](finance-business/drift-check.skill) | Is any tradable drift left after the news? Default answer for large stocks: no. | Chat |
 | [Exit Plan](finance-business/exit-plan.skill) | Profit-take, stop and time limit simulated from your stated view. | Chat + Claude Code |
+| [Competitive Advantage Analysis](finance-business/competitive-advantage-analysis.skill) | Profit pool, binding constraint, moat test, and best company versus best stock. | Chat |
+| [DCF Deep Dive](finance-business/dcf-deep-dive.skill) | Reverse DCF first, then base-rate forecast, honest FCF, implied return, and kill conditions. | Chat |
+| [Earnings Breakdown](finance-business/earnings-breakdown.skill) | The real bar into a print, and whether the reaction was a positioning fee or a verdict. | Chat |
+| [Impact Assessment](finance-business/impact-assessment.skill) | How macro reaches this book: measured sensitivity, named channel, priced path. | Chat |
+| [Pattern Finder](finance-business/pattern-finder.skill) | Pre-registered pattern tests with a false-discovery ledger. | Chat |
+| [Stock Screener](finance-business/stock-screener.skill) | A screen as a pre-registered hypothesis, with kill conditions, not a top-10 pick list. | Chat |
+| [Symptom Evaluation](finance-business/symptom-evaluation.skill) | Differential, independent panel, and the reading that separates candidate causes. | Chat |
+| [Technical Analysis](finance-business/technical-analysis.skill) | Each indicator versus its base rate, then a gap-aware conditional plan. | Chat |
+| [Valuation Lens](finance-business/valuation-lens.skill) | Pick the multiple by denominator quality, and say when valuation is a poor timing tool. | Chat |
 
 ## Quant Research
 
@@ -172,6 +183,18 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 | [Abstain Check](agent-quality/abstain-check.skill) | Measures false commits and false abstains: does the agent know when to stay quiet? | Chat + Claude Code |
 | [Agent Alpha Check](agent-quality/agent-alpha-check.skill) | Is a stock-picking agent adding skill, or only market and factor exposure? | Chat + Claude Code |
 
+## Grok Bot Roster
+
+Shared skills for the **9**-specialist Grok bot team plus Chief of Staff Belle. Details, the specialist map, pstack companions, and Belle's weekly loop are in [grokbot-roster/README.md](grokbot-roster/README.md).
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Octopus Team](grokbot-roster/octopus-team.skill) | Roles, folder layout, execution order, claim labels, and handoff rules for a multi-bot project. | Chat |
+| [Octopus Principles](grokbot-roster/octopus-principles.skill) | Durable tradeoffs, claim labels, and hard lines before a routine choice is escalated. | Chat |
+| [Octopus Goals](grokbot-roster/octopus-goals.skill) | Weekly scoreboard for bots, routines, and research repos. | Chat |
+| [Empirical Research](grokbot-roster/empirical-research.skill) | Pre-check a new study, bot, skill, or routine against principles, goals, and real data access. | Chat |
+| [Debate Desk](grokbot-roster/debate-desk.skill) | Live X debate scan across US equities, Fed and US macro, and global markets that hit stocks. | Chat |
+
 ## Installation
 
 1. Select the skill you want from the tables above.
@@ -219,6 +242,12 @@ Checks on whether an LLM or agent output can be trusted, and whether a skill or 
 * “Hurdle model: what must be true for this project to pay, and how much can I pay for it?”
 * “Negotiate with me: I’m the buyer, you’re the seller.”
 * “Is my stock-picking bot any good, or is it just riding the sector?”
+* “DCF deep dive on MSFT: what does today's price already imply?”
+* “Earnings breakdown for AVGO into the print.”
+* “Stock screener: quality compounders, max drawdown 20%.”
+* “Debate desk, A La Carte: what are independent analysts arguing about the next CPI?”
+* “Baby-explain that last paragraph.”
+* “Summarise this FOMC statement in one paragraph.”
 
 ## About This Repository
 
