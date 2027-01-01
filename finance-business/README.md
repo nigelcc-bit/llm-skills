@@ -44,6 +44,20 @@ Executive lenses, investor views, deal and estimate tools, US stock and indicato
 | [Filing Language Delta](filing-language-delta.skill) | What changed in a 10-K, 10-Q or earnings call, and whether it matters. | Chat (screens in Claude Code) |
 | [Growth Nowcast](growth-nowcast.skill) | Dynamic-factor US growth nowcast and which release moved it. | Claude Code |
 
+## Company, valuation and diagnosis
+
+| Skill | Purpose | Works in |
+| --- | --- | --- |
+| [Competitive Advantage Analysis](competitive-advantage-analysis.skill) | Profit pool, binding constraint, moat test, and best company versus best stock. | Chat |
+| [DCF Deep Dive](dcf-deep-dive.skill) | Reverse DCF first, then base-rate forecast, honest FCF, WACC range, implied return, and kill conditions. | Chat |
+| [Earnings Breakdown](earnings-breakdown.skill) | The real bar into a print, and after the print whether the move was a positioning fee or a verdict. | Chat |
+| [Impact Assessment](impact-assessment.skill) | How macro reaches this book: measured sensitivity, named channel, priced path, two-key rule. | Chat |
+| [Pattern Finder](pattern-finder.skill) | Pre-registered pattern tests with a false-discovery ledger. Most single-name patterns die. | Chat |
+| [Stock Screener](stock-screener.skill) | A screen as a pre-registered hypothesis, with kill conditions, not a top-10 pick list. | Chat |
+| [Symptom Evaluation](symptom-evaluation.skill) | Treat a market move as a symptom: differential, independent panel, and the reading that separates causes. | Chat |
+| [Technical Analysis](technical-analysis.skill) | Each indicator as a conditional-frequency claim versus the base rate, then a gap-aware plan. | Chat |
+| [Valuation Lens](valuation-lens.skill) | Pick the multiple by denominator quality, and say when valuation is a poor timing tool. | Chat |
+
 ## Trades and portfolio risk
 
 | Skill | Purpose | Works in |
@@ -165,6 +179,51 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 - **Data:** price history from a market-data connector; 13F holdings (filed with a lag) for crowding.
 - **Example:** "Stress test my book. How many independent bets do I really have, and is it crowded?"
 
+### Competitive Advantage Analysis (Chat)
+- **Give it:** the sector or value-chain layer, the peer set if you have one, and whether you want the landscape or the best stock.
+- **Data:** filings and a market-data connector. Empty cells beat invented share figures.
+- **Example:** "Competitive advantage analysis of AI networking: who holds the binding constraint, and which stock has the largest gap versus its price?"
+
+### DCF Deep Dive (Chat)
+- **Give it:** the ticker, and whether you want the reverse DCF, a full memo, or a check of someone else's model.
+- **Data:** filings for cash flow, share count, leases and SBC; a market-data connector for price. All arithmetic runs in code.
+- **Example:** "DCF deep dive on MSFT: what growth and margin does today's price already imply?"
+
+### Earnings Breakdown (Chat)
+- **Give it:** the ticker, whether the print is still ahead or already out, and any position you already hold.
+- **Data:** the release, guidance language, past reactions, and the implied move if you can source it.
+- **Example:** "Earnings breakdown for AVGO into the print: what is the real bar, and what would a guidance hold versus cut imply?"
+
+### Impact Assessment (Chat)
+- **Give it:** holdings and weights, base currency, horizon, and the macro worry.
+- **Data:** price history, yields, credit, the dollar, and the priced policy path. Every macro level is dated.
+- **Example:** "Impact assessment: how do higher real yields actually reach this AI infrastructure book?"
+
+### Pattern Finder (Chat)
+- **Give it:** the ticker or basket, the window, and the pattern categories you care about.
+- **Data:** prices and filings from connectors you can access. Options and some ownership fields may need a starred web source.
+- **Example:** "Pattern finder on SMH: any Fed-day or month-end effect that survives a multiple-testing correction?"
+
+### Stock Screener (Chat)
+- **Give it:** the hypothesis, max drawdown as a percent, horizon, existing book, and any exclusions.
+- **Data:** a market-data connector. Names the connector cannot fill stay blank.
+- **Example:** "Stock screener: quality compounders with rising gross margin, max drawdown 20%, taxable account."
+
+### Symptom Evaluation (Chat)
+- **Give it:** the observation, the population, and the window. If you already named a cause, say so.
+- **Data:** at least three independent channels, at least one of them not price.
+- **Example:** "Symptom evaluation: suppliers are soaring while their customers stagnate. What else would tell us which diagnosis is right?"
+
+### Technical Analysis (Chat)
+- **Give it:** the ticker, the timeframes the data can support, and whether you want a report card or a conditional plan.
+- **Data:** prices pulled and computed in code. No levels from memory.
+- **Example:** "Technical analysis on NVDA: did any tested signal beat its base rate, and where is the invalidation zone?"
+
+### Valuation Lens (Chat)
+- **Give it:** the ticker or sector, and whether you want the right metric, a cheap/expensive read, or when to ignore valuation.
+- **Data:** the denominator from filings, and the price. Say which growth input PEG is using.
+- **Example:** "Valuation lens on a memory name near the cycle peak: which multiple is lying?"
+
 ## Suggested pairing
 
 1. Single name: `ceo-lens` + `cfo-lens` for operations and funding, then `cio-lens` to size.
@@ -174,6 +233,9 @@ Each entry lists what to give the skill, where the data comes from, and an examp
 5. New indicator: run `indicator-lead-test` before adding anything to a study or to `growth-nowcast`.
 6. New trade: `drift-check` if the news is out, then `event-gap`, `risk-budget` (in quant-research) and `exit-plan`. Use `risk-analysis-framework` for the whole book.
 7. Deal or project: `hurdle-model` for the most you should pay, then `deal-negotiation` with that number as the walk-away. Add `game-theory-lens` and `incentive-map` (in qualitative-frameworks) to read the other side.
+8. Single-name research: `earnings-breakdown` into a print, `dcf-deep-dive` and `valuation-lens` for what the price implies, `competitive-advantage-analysis` for the peer set, then `cio-lens` to size.
+9. A move with no named cause: `symptom-evaluation` first, then `technical-analysis` only after the cause is checked.
+10. Idea generation: `stock-screener` for candidates, then `pattern-finder` only on a pre-registered hypothesis.
 
 ## Sources (deals and estimates)
 
